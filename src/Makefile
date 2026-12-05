@@ -7,8 +7,6 @@ include $(TOP)/Path.incl
 include $(TOP)/$(SCIDIR)/Makefile.incl
 
 NSP=$(TOP)/$(SCIDIR)/bin/nsp
-#NAME=
-LIB=libnspqhull
 
 # if Makelib exists we run it since it can use parralel compilation
 # then we always run the builder to be sure that loader.sce files are
