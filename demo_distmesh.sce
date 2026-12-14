@@ -1,8 +1,8 @@
-// Démos de distmesh organisées dans le widget des démos graphiques de nsp
+// distmesh demos organized in the nsp graphic demos widget
 //   Copyright (C) 2004-2012 Per-Olof Persson. See COPYRIGHT.TXT for details.
 // Usage : exec('demo_distmesh.sce')
-// Chaque démo est une fonction ; son code est affiché dans le widget
-// et exécuté par double clic sur sa ligne.
+// Each demo is a function; its code is shown in the widget
+// and executed by double-clicking on its line.
 
 exec('NSP/demos3/graphics/main_graphic.sci');
 
@@ -12,7 +12,7 @@ function fstats(p,t)
 endfunction
 
 // ---------------------------------------------------------------
-// maillages 2d
+// 2d meshes
 // ---------------------------------------------------------------
 
 function demo_dm2d_1()
@@ -95,7 +95,7 @@ function demo_dm2d_6()
 endfunction
 
 // ---------------------------------------------------------------
-// maillages de surfaces
+// surface meshes
 // ---------------------------------------------------------------
 
 function demo_dmsurf_1()
@@ -150,22 +150,22 @@ function demo_dmsurf_6()
 endfunction
 
 // ---------------------------------------------------------------
-// liste pour le widget : list(titre, "not-used", nom de la fonction)
+// list for the widget: list(title, "not-used", function name)
 // ---------------------------------------------------------------
 
 dm_2d = list(list("Unit circle, uniform",              "not-used", "demo_dm2d_1"),
 	     list("Rectangle with circular hole (~15 s)", "not-used", "demo_dm2d_2"),
 	     list("Polygon",                           "not-used", "demo_dm2d_3"),
 	     list("Ellipse",                           "not-used", "demo_dm2d_4"),
-	     list("Square, point and line sources (lent, ~1 min)", "not-used", "demo_dm2d_5"),
-	     list("NACA0012 airfoil (très lent, ~8 min)", "not-used", "demo_dm2d_6"));
+	     list("Square, point and line sources (slow, ~1 min)", "not-used", "demo_dm2d_5"),
+	     list("NACA0012 airfoil (very slow, ~8 min)", "not-used", "demo_dm2d_6"));
 
-dm_surf = list(list("Unit sphere, uniform (lent, ~45 s)", "not-used", "demo_dmsurf_1"),
-	       list("Unit sphere, graded (lent)", "not-used", "demo_dmsurf_2"),
-	       list("Torus (lent)", "not-used", "demo_dmsurf_3"),
-	       list("Ellipsoid (lent)", "not-used", "demo_dmsurf_4"),
-	       list("Truncated ellipsoid (lent)", "not-used", "demo_dmsurf_5"),
-	       list("Hyperboloid (lent)", "not-used", "demo_dmsurf_6"));
+dm_surf = list(list("Unit sphere, uniform (slow, ~45 s)", "not-used", "demo_dmsurf_1"),
+	       list("Unit sphere, graded (slow)", "not-used", "demo_dmsurf_2"),
+	       list("Torus (slow)", "not-used", "demo_dmsurf_3"),
+	       list("Ellipsoid (slow)", "not-used", "demo_dmsurf_4"),
+	       list("Truncated ellipsoid (slow)", "not-used", "demo_dmsurf_5"),
+	       list("Hyperboloid (slow)", "not-used", "demo_dmsurf_6"));
 
 dm_all = list(list("distmesh2d",       "", "", dm_2d),
 	      list("distmeshsurface",  "", "", dm_surf));
