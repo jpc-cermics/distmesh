@@ -10,5 +10,3 @@ exec('src/loader.sce');
 
 printf(libtitle+' loaded\n');
 
-// path to here 
-// qhullnsp_path = get_current_exec_dir()

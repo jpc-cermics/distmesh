@@ -160,12 +160,12 @@ dm_2d = list(list("Unit circle, uniform",              "not-used", "demo_dm2d_1"
 	     list("Square, point and line sources (slow, ~1 min)", "not-used", "demo_dm2d_5"),
 	     list("NACA0012 airfoil (very slow, ~8 min)", "not-used", "demo_dm2d_6"));
 
-dm_surf = list(list("Unit sphere, uniform (slow, ~45 s)", "not-used", "demo_dmsurf_1"),
-	       list("Unit sphere, graded (slow)", "not-used", "demo_dmsurf_2"),
-	       list("Torus (slow)", "not-used", "demo_dmsurf_3"),
-	       list("Ellipsoid (slow)", "not-used", "demo_dmsurf_4"),
-	       list("Truncated ellipsoid (slow)", "not-used", "demo_dmsurf_5"),
-	       list("Hyperboloid (slow)", "not-used", "demo_dmsurf_6"));
+dm_surf = list(list("Unit sphere, uniform", "not-used", "demo_dmsurf_1"),
+	       list("Unit sphere, graded (~10 s)", "not-used", "demo_dmsurf_2"),
+	       list("Torus", "not-used", "demo_dmsurf_3"),
+	       list("Ellipsoid", "not-used", "demo_dmsurf_4"),
+	       list("Truncated ellipsoid", "not-used", "demo_dmsurf_5"),
+	       list("Hyperboloid", "not-used", "demo_dmsurf_6"));
 
 dm_all = list(list("distmesh2d",       "", "", dm_2d),
 	      list("distmeshsurface",  "", "", dm_surf));
