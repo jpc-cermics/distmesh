@@ -106,7 +106,7 @@ function [p, t]=distmesh2d(fd,fh,h0,bbox,pfix,varargin)
 	else
 	  C=A.children(1);
 	  C.x=p(:,1); C.y=p(:,2);
-	  C.triangles=[ones(size(t,1),1),t,ones(size(t,1),1)];
+	  C.triangles=t; // n x 3 vertex indices
 	  C.func=zeros(size(p,1),1);
 	end
 	title(sprintf('distmesh2d: iteration %d, %d nodes',count,size(p,1)));
