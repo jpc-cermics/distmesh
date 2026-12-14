@@ -99,7 +99,16 @@ function [p, t]=distmesh2d(fd,fh,h0,bbox,pfix,varargin)
       // patch('vertices', p, 'faces', t, 'edgecol', 'k', 'facecol', [.8,.9,1]);
       // printf("A revoir\n");
       if size(p,2) == 2 then 
-	triplot(t,p(:,1),p(:,2));
+	// the Fec object is created once then updated in place (faster, no flashing)
+	A=get_current_axes();
+	if count == 1 || isempty(A) || length(A.children) == 0 || type(A.children(1),'string') <> 'Fec' then
+	  triplot(t,p(:,1),p(:,2));
+	else
+	  C=A.children(1);
+	  C.x=p(:,1); C.y=p(:,2);
+	  C.triangles=[ones(size(t,1),1),t,ones(size(t,1),1)];
+	  C.func=zeros(size(p,1),1);
+	end
 	title(sprintf('distmesh2d: iteration %d, %d nodes',count,size(p,1)));
       else
 	trisurf(t,p(:,1),p(:,2),p(:,3));

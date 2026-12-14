@@ -146,7 +146,7 @@ function demo_dmsurf_6()
     y=p(:,1).^2 - p(:,2).^2+p(:,3).^2 -2 ;
     y(find( ~z1 || ~z2 ))= %inf;
   endfunction
-  [p,t]=distmeshsurface(fd,huniform,0.4,5*[-1,-1,-1;1,1,1]);
+  [p,t]=distmeshsurface(fd,huniform,0.04,5*[-1,-1,-1;1,1,1]);
 endfunction
 
 // ---------------------------------------------------------------
