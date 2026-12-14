@@ -100,6 +100,7 @@ function [p, t]=distmesh2d(fd,fh,h0,bbox,pfix,varargin)
       // printf("A revoir\n");
       if size(p,2) == 2 then 
 	triplot(t,p(:,1),p(:,2));
+	title(sprintf('distmesh2d: iteration %d, %d nodes',count,size(p,1)));
       else
 	trisurf(t,p(:,1),p(:,2),p(:,3));
       end
