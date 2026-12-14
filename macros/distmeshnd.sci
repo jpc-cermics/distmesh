@@ -22,6 +22,7 @@ function [p, t]=distmeshnd(fdist,fh,h,box,fix,varargin)
   
   dim = size(box, 2);
   ptol = .001;ttol = .1;L0mult = 1 + .4 / 2 ^ (dim - 1);deltat = .1;
+  maxiter = 10000; // maximum number of iterations
   geps = 1e-1 * h;deps = sqrt(%eps) * h;
   
   // 1. Create initial distribution in bounding box
@@ -48,7 +49,13 @@ function [p, t]=distmeshnd(fdist,fh,h,box,fix,varargin)
   
   count = 0;
   p0 = %inf;
+  iter = 0;
   while 1
+    iter = iter + 1;
+    if iter > maxiter then
+      printf("distmeshnd: no convergence in maxiter=%d iterations\n",maxiter);
+      break;
+    end
     // 3. Retriangulation by Delaunay
     if max(sqrt(sum((p - p0) .^ 2, 2))) > ttol * h
       p0 = p;

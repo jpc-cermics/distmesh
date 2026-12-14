@@ -34,6 +34,7 @@ function [p, t]=distmeshsurface(fd,fh,h0,bbox,varargin)
   
 //   Copyright (C) 2004-2012 Per-Olof Persson. See COPYRIGHT.TXT for details.
   
+  maxiter = 10000; // maximum number of iterations
   dptol = 1e-4;ttol = .1;Fscale = 1.2;deltat = .2;deps = sqrt(%eps) * h0;
   
   // 1. Create initial distribution in bounding box (isosurface from grid)
@@ -65,7 +66,13 @@ function [p, t]=distmeshsurface(fd,fh,h0,bbox,varargin)
   N = size(p, 1); // Number of points N
   pold = %inf; // For first iteration
   count=0;
+  iter = 0;
   while 1
+    iter = iter + 1;
+    if iter > maxiter then
+      printf("distmeshsurface: no convergence in maxiter=%d iterations\n",maxiter);
+      break;
+    end
     p0 = p;
     // 3. Retriangulation
     if max(sqrt(sum((p - pold) .^ 2, 2)) / h0) > ttol // Any large movement?

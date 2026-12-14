@@ -56,6 +56,7 @@ function [p, t]=distmesh2d(fd,fh,h0,bbox,pfix,varargin)
 //   distmesh2d.m v1.1
 //   Copyright (C) 2004-2012 Per-Olof Persson. See COPYRIGHT.TXT for details.
   
+  maxiter = 10000; // maximum number of iterations
   dptol = .001;ttol = .1;Fscale = 1.2;deltat = .2;geps = .001 * h0;
   deps = sqrt(%eps) * h0;
   densityctrlfreq = 30;
@@ -80,7 +81,13 @@ function [p, t]=distmesh2d(fd,fh,h0,bbox,pfix,varargin)
   count = 0;
   pold = %inf; // For first iteration
   // clf,view(2),axis('equal'),axis('off')
+  iter = 0;
   while 1
+    iter = iter + 1;
+    if iter > maxiter then
+      printf("distmesh2d: no convergence in maxiter=%d iterations\n",maxiter);
+      break;
+    end
     count = count + 1;
     // 3. Retriangulation by the Delaunay algorithm
     if max(sqrt(sum((p - pold) .^ 2, 2)) / h0) > ttol // Any large movement?
