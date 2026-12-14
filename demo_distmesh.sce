@@ -135,7 +135,7 @@ function demo_dmsurf_5()
     y(find(~z1))= %inf;
   endfunction
   [p,t]=distmeshsurface(fd,huniform,0.2,[-2.1,-1.1,-1.6; 2.1,1.1,1.6]);
-  xclear();trisurf(t([1:700,1500:$],:),p);
+  // xclear();trisurf(t([1:700,1500:$],:),p);
 endfunction
 
 function demo_dmsurf_6()
