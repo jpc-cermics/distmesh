@@ -80,12 +80,22 @@ function [p, t]=distmeshsurface(fd,fh,h0,bbox,varargin)
       // Interior bars duplicated
       bars = unique(sort(bars,type="c",dir="i"), which = 'rows'); // Bars as node pairs
       // 5. Graphical output of the current mesh
-      clf(),
-      // patch('faces', t, 'vertices', p, 'facecol', [.8,.9,1], 'edgecol', 'k');
-      if size(p,2)<>3 then 
+      if size(p,2)<>3 then
 	printf("To be done\n");
       else
-	trisurf(t,p(:,1),p(:,2),p(:,3),'axis','off', 'axis','equal');
+	// the surface is created once then updated in place (no clf)
+	// to avoid flashing at each redraw.
+	A=get_current_objs3d();
+	if count == 0 || isempty(A) || length(A.children) == 0 then
+	  clf();
+	  trisurf(t,p(:,1),p(:,2),p(:,3),'axis','off', 'axis','equal');
+	else
+	  S=A.children(1);
+	  S.Mcoord = p;
+	  S.Mface = t';
+	  S.Mval = p(:,3);
+	  S.vmin = min(p(:,3));S.vmax = max(p(:,3));
+	end
 	title(sprintf('Retriangulation #%d',count));
       end
       count = count +1;
