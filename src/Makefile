@@ -1,5 +1,6 @@
 #/* -*- Mode: Makefile -*- */
 SHELL = /bin/sh
+SILENT=$(findstring -s,$(MFLAGS))
 
 TOP=..
 
@@ -18,7 +19,7 @@ all::
 	@if test -f Makelib; then \
 		$(MAKE) -s -f Makelib $(MFLAGS); \
 	fi
-	@echo "running builder"; \
+	@if test "x$(SILENT)" != "x-s"; then echo "running builder"; fi && \
 		$(NSP) -nw -e "exec('builder.sce');quit" -errcatch > /dev/null ;
 
 tests	:: all
